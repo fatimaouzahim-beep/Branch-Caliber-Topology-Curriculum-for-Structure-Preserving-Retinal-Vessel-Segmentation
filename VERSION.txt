@@ -1,0 +1,2 @@
+1.0.0-reviewer-supplement
+Prepared 2026-11-18 from the verified MethodsX revision package.

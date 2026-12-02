@@ -1,0 +1,12 @@
+# Versions recorded during the 95-run controlled experiment
+tensorflow==2.21.0
+numpy==2.4.6
+scipy==1.16.3
+scikit-image==0.25.2
+scikit-learn==1.6.1
+# Additional runtime dependencies (versions were not recorded in environment_and_settings.json)
+pandas
+matplotlib
+Pillow
+psutil
+kagglehub

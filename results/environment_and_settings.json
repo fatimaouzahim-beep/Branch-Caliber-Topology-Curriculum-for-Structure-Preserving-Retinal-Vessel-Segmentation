@@ -1,0 +1,94 @@
+{
+  "dataset_root": "/kaggle/input/retinal-vessel-segmentation",
+  "created": "2026-11-16 11:41:31",
+  "tensorflow": "2.21.0",
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "scikit_image": "0.25.2",
+  "scikit_learn": "1.6.1",
+  "script_version": "1.0.0-reviewer-supplement",
+  "hardware": [
+    "PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')"
+  ],
+  "settings": {
+    "patch": 384,
+    "stride": 192,
+    "batch": 1,
+    "train_patches_per_image": 24,
+    "val_patches_per_image": 12,
+    "stage1_epochs": 10,
+    "total_epochs": 20,
+    "stage1_lr": 0.001,
+    "stage2_lr": 2e-05,
+    "fine_tune_layers": 60,
+    "new_ablation_fixed_training_budget": true,
+    "thin_radius": 4,
+    "junction_radius": 5,
+    "soft_skel_iterations": 10,
+    "weights": [
+      0.15,
+      0.1,
+      0.15
+    ],
+    "fov_closing_iterations": 5,
+    "base_seed": 42,
+    "matched_specificity": 0.972
+  },
+  "variants": {
+    "B0-FT": [
+      0.0,
+      0.0,
+      0.0,
+      "off"
+    ],
+    "CLDICE": [
+      0.0,
+      0.0,
+      0.15,
+      "constant"
+    ],
+    "STATIC": [
+      0.15,
+      0.1,
+      0.15,
+      "constant"
+    ],
+    "BCTC-FULL": [
+      0.15,
+      0.1,
+      0.15,
+      "cosine"
+    ],
+    "NO-THIN": [
+      0.0,
+      0.1,
+      0.15,
+      "cosine"
+    ],
+    "NO-JUNCTION": [
+      0.15,
+      0.0,
+      0.15,
+      "cosine"
+    ],
+    "NO-CLDICE": [
+      0.15,
+      0.1,
+      0.0,
+      "cosine"
+    ]
+  },
+  "main_seeds": [
+    42
+  ],
+  "repeat_seeds": [
+    123,
+    2026
+  ],
+  "remarks": [
+    "New experiments, not replacements for published results",
+    "Ours is a soft-clDice training loss; hard binary skeleton at evaluation",
+    "DRIVE outer-test split separate from inner checkpoint/threshold validation"
+  ]
+}
